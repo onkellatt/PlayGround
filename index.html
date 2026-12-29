@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101513" />
+  <title>BARBER: ZERO TO EMPIRE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Barber home">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 5l15 22M23 5L8 27M7 5l4-2 4 3-2 4-4 1-3-3zm10 18l4-2 4 3-2 4-4 1-3-3z"/></svg></span>
+        <span class="brand-name">BARBER<span>:</span><small>ZERO TO EMPIRE</small></span>
+      </a>
+      <div class="day-pill"><span class="live-dot"></span> DAY <b id="day-count">01</b><i>·</i> GARAGE ERA</div>
+      <button class="sound-button" id="sound-toggle" aria-label="Toggle sound"><span id="sound-icon">♪</span><span class="sound-label">SOUND ON</span></button>
+    </header>
+
+    <main class="game-layout">
+      <section class="work-column">
+        <div class="section-heading">
+          <div><p class="eyebrow">YOUR FIRST CLIENT</p><h1>Make the first cut.</h1></div>
+          <div class="client-count"><span class="client-avatar">M</span><span><b>Marcus</b><small>WALK-IN <em>·</em> #001</small></span></div>
+        </div>
+        <div class="scene-frame">
+          <div class="scene-topline"><span class="garage-label"><span class="tiny-star">✳</span> THE HOME GARAGE</span><span class="scene-status"><span class="live-dot"></span> OPEN</span></div>
+          <canvas id="game-scene" aria-label="Barber scene. Swipe across the customer's hair to cut it."></canvas>
+          <div class="scene-hint" id="scene-hint"><span class="hint-hand">↗</span><span>SWIPE TO CUT<br><small>Drag across the hair</small></span></div>
+          <div class="scene-bottom"><span>✦ &nbsp; FRESH STARTS HERE</span><span id="tool-readout">CLIPPER · 1.0×</span></div>
+        </div>
+
+        <div class="tools-panel">
+          <div class="tools-title"><span class="eyebrow">YOUR TOOLS</span><span class="tool-condition">BASIC KIT <i>·</i> 100%</span></div>
+          <div class="tool-row" role="group" aria-label="Choose a barber tool">
+            <button class="tool active" data-tool="clippers" aria-pressed="true"><span class="tool-icon clipper-icon">▥</span><span>CLIPPERS</span><small>FAST · WIDE</small></button>
+            <button class="tool" data-tool="trimmer" aria-pressed="false"><span class="tool-icon">⌁</span><span>TRIMMER</span><small>DETAIL · TIGHT</small></button>
+            <button class="tool" data-tool="scissors" aria-pressed="false"><span class="tool-icon scissors-icon">✂</span><span>SCISSORS</span><small>CLASSIC · SOFT</small></button>
+            <button class="tool" data-tool="razor" aria-pressed="false"><span class="tool-icon">╱</span><span>STRAIGHT RAZOR</span><small>EDGE · CLEAN</small></button>
+          </div>
+        </div>
+
+        <div class="cut-footer"><div class="cut-tip"><span class="tip-spark">✳</span><span><b>Pro tip</b><small>Keep your strokes even for a cleaner fade.</small></span></div><button id="finish-cut" class="finish-button" disabled>FINISH CUT <span>↗</span></button></div>
+      </section>
+
+      <aside class="side-column">
+        <section class="money-card">
+          <div class="money-top"><span class="eyebrow">YOUR CASH</span><span class="cash-change" id="cash-change"></span></div>
+          <div class="cash-value"><span class="currency">$</span><span id="cash-value">85</span><span class="cash-cents">.00</span></div>
+          <div class="cash-caption"><span class="cash-indicator"></span> READY TO INVEST <span class="divider">/</span> NO RENT</div>
+          <div class="cash-line"><i></i></div>
+          <div class="money-bottom"><span>THIS WEEK</span><b id="week-earned">$0</b></div>
+        </section>
+
+        <section class="request-card">
+          <div class="card-head"><span class="eyebrow">THE REQUEST</span><span class="request-number">01 / 01</span></div>
+          <div class="request-style"><div class="style-icon"><span class="head-shape"></span><span class="fade-line"></span></div><div><h2>Low fade</h2><p>Keep the top. Clean up the sides.</p></div></div>
+          <div class="request-progress"><div class="progress-label"><span>HAIR REMOVED</span><b id="progress-value">0%</b></div><div class="progress-track"><i id="progress-bar"></i></div></div>
+          <div class="quality-row"><span>PRECISION <b id="precision-value">—</b></span><span>SYMMETRY <b id="symmetry-value">—</b></span></div>
+        </section>
+
+        <section class="client-card">
+          <div class="client-card-heading"><span class="eyebrow">CLIENT MOOD</span><span class="mood-chip" id="mood-chip"><i></i> WAITING</span></div>
+          <div class="mood-line"><div class="mood-face" id="mood-face">☺</div><div class="mood-copy"><b id="mood-title">First impressions.</b><small id="mood-copy">Marcus is ready for a fresh start.</small></div></div>
+          <div class="client-expect"><span>EXPECTED PAYOUT</span><b id="payout-value">$32 — $48</b></div>
+        </section>
+
+        <section class="upgrade-card">
+          <div class="upgrade-head"><div><span class="eyebrow">BUILD YOUR SHOP</span><h3>Small upgrades. Big future.</h3></div><span class="upgrade-count" id="upgrade-count">0 / 3</span></div>
+          <div class="upgrade-list">
+            <button class="upgrade-item" data-upgrade="clippers" data-cost="45"><span class="upgrade-art art-clippers">▥</span><span class="upgrade-info"><b>Pro clippers</b><small>Cleaner cuts · +$8 per client</small></span><span class="upgrade-price">$45 <b>↗</b></span></button>
+            <button class="upgrade-item" data-upgrade="mirror" data-cost="65"><span class="upgrade-art art-mirror">◉</span><span class="upgrade-info"><b>Wall mirror</b><small>Better setup · +$5 per client</small></span><span class="upgrade-price">$65 <b>↗</b></span></button>
+            <button class="upgrade-item" data-upgrade="chair" data-cost="95"><span class="upgrade-art art-chair">▰</span><span class="upgrade-info"><b>Hydraulic chair</b><small>Premium feel · +$10 per client</small></span><span class="upgrade-price">$95 <b>↗</b></span></button>
+          </div>
+          <div class="upgrade-foot"><span>NEXT MILESTONE</span><span>STORAGE UNIT <b>· $500</b></span></div>
+        </section>
+        <div class="save-note"><span>◈</span> Every dollar is a step toward your own shop.</div>
+      </aside>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="result-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="result-title"><div class="modal-card"><div class="result-stamp" id="result-stamp">✦</div><p class="eyebrow">CLIENT COMPLETE</p><h2 id="result-title">Clean work.</h2><p id="result-description">Marcus leaves looking sharp.</p><div class="result-stats"><span>QUALITY <b id="result-quality">0%</b></span><span>PAYMENT <b id="result-payment">$0</b></span></div><button id="next-client" class="finish-button">NEXT CLIENT <span>↗</span></button></div></div>
+    <footer class="site-footer"><span>BARBER: ZERO TO EMPIRE</span><span>BUILT FROM THE GROUND UP <i>✳</i></span></footer>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
